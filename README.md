@@ -29,7 +29,7 @@ Designed, built and verified a three-site enterprise network (Headquarters, Bran
 
 ## Network Design
 
-![Enterprise Multi-VLAN Network Topology](../Screenshots/Topology.png)
+![Enterprise Multi-VLAN Network Topology](./topology/Topology.png)
 
 ### Devices
 
@@ -333,13 +333,13 @@ interface g0/1/0
 
 ### Inter-VLAN Routing & ACL Verification
 
-![Inter-VLAN Connectivity Testing](../Screenshots/Intervlan-connectivity-testing.png)
+![Inter-VLAN Connectivity Testing](./screenshots/Intervlan-connectivity-testing.png)
 
-![Inter-VLAN Web Connectivity](../Screenshots/Intervlan-web-connectivity.png)
+![Inter-VLAN Web Connectivity](./screenshots/Intervlan-web-connectivity.png)
 
 ### Remote Management Verification
 
-![SSH Connectivity](../Screenshots/SSH-connectivity.png)
+![SSH Connectivity](./screenshots/SSH-connectivity.png)
 
 ## Challenges and Solutions
 
