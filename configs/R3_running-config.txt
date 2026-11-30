@@ -1,0 +1,89 @@
+!
+! R3 - Branch B router - Router-on-a-Stick, WAN links, OSPF, DHCP relay, ACL 100
+! Source: Enterprise-MultiVLAN-OSPF-RoaS.pkt (Packet Tracer 9.0.1)
+! Credentials masked: <user>, <password>, <enable-pass>
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+hostname R3
+no ip cef
+no ipv6 cef
+spanning-tree mode pvst
+!
+interface GigabitEthernet0/0
+ no ip address
+ ip helper-address 10.0.13.1
+ duplex auto
+ speed auto
+ no shutdown
+!
+interface GigabitEthernet0/0.50
+ encapsulation dot1Q 50
+ ip address 192.168.50.1 255.255.255.0
+ ip helper-address 10.0.13.1
+ no shutdown
+!
+interface GigabitEthernet0/0.60
+ encapsulation dot1Q 60
+ ip address 192.168.60.1 255.255.255.0
+ ip helper-address 10.0.13.1
+ no shutdown
+!
+interface GigabitEthernet0/0.99
+ encapsulation dot1Q 99 native
+ ip address 192.168.209.1 255.255.255.0
+ no shutdown
+!
+interface range GigabitEthernet0/1 - 2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface GigabitEthernet0/0/0
+ ip address 10.0.13.2 255.255.255.252
+ ip access-group 100 in
+ no shutdown
+!
+interface GigabitEthernet0/1/0
+ ip address 10.0.23.1 255.255.255.252
+ ip access-group 100 in
+ no shutdown
+!
+interface GigabitEthernet0/2/0
+ no ip address
+ shutdown
+!
+interface GigabitEthernet0/3/0
+ no ip address
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ router-id 3.3.3.3
+ log-adjacency-changes
+ passive-interface default
+ no passive-interface GigabitEthernet0/0
+ no passive-interface GigabitEthernet0/0/0
+ no passive-interface GigabitEthernet0/1/0
+ network 10.0.23.0 0.0.0.3 area 0
+ network 10.0.13.0 0.0.0.3 area 0
+ network 192.168.50.0 0.0.0.255 area 0
+ network 192.168.60.0 0.0.0.255 area 0
+ network 192.168.209.0 0.0.0.255 area 0
+!
+access-list 100 permit tcp 192.168.30.0 0.0.0.255 192.168.60.0 0.0.0.255 eq www
+access-list 100 permit tcp 192.168.30.0 0.0.0.255 192.168.60.0 0.0.0.255 eq 443
+access-list 100 deny ip 192.168.30.0 0.0.0.255 192.168.60.0 0.0.0.255
+access-list 100 permit ip any any
+line con 0
+!
+line vty 0 4
+ login
+!
+end

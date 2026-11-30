@@ -1,0 +1,103 @@
+!
+! SW-HQ2 - HQ access switch - Finance (VLAN 20)
+! Source: Enterprise-MultiVLAN-OSPF-RoaS.pkt (Packet Tracer 9.0.1)
+! Credentials masked: <user>, <password>, <enable-pass>
+! After pasting, generate the SSH key once: crypto key generate rsa modulus 2048
+!
+version 12.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+hostname SW-HQ2
+enable secret <enable-pass>
+ip ssh version 2
+ip domain-name port.local
+username <user> secret <password>
+!
+vlan 20
+ name Finance
+!
+vlan 99
+ name Native-Mgmt
+!
+vlan 999
+ name VOID
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ switchport access vlan 20
+ switchport mode access
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet1/1
+ switchport access vlan 20
+ switchport mode access
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet2/1
+ switchport access vlan 20
+ switchport mode access
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet3/1
+ switchport access vlan 20
+ switchport mode access
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet4/1
+ switchport access vlan 20
+ switchport mode access
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet5/1
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 20,99
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan99
+ ip address 192.168.99.6 255.255.255.0
+ no shutdown
+!
+ip default-gateway 192.168.99.1
+line con 0
+!
+line vty 0 4
+ exec-timeout 5 0
+ login local
+ transport input ssh
+ transport output ssh
+!
+line vty 5 15
+ exec-timeout 5 0
+ login local
+ transport input ssh
+ transport output ssh
+!
+end
